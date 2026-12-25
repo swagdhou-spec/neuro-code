@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2c"><title>NeuroSpace AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--side:#101a2b;--panel:#131f32;--panel2:#1a2a42;--line:#263955;--text:#eef6ff;--muted:#9db0c9;--blue:#79caff;--blue2:#b8e7ff;--shadow:0 12px 40px #0005}
+body.light{color-scheme:light;--bg:#f4f9ff;--side:#eaf3fc;--panel:#fff;--panel2:#edf5fd;--line:#d5e5f4;--text:#17283d;--muted:#61758c;--blue:#168bd2;--blue2:#6bc5ff;--shadow:0 12px 40px #315d8518}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;height:100dvh;overflow:hidden}
+button,textarea,input{font:inherit}button{cursor:pointer;color:inherit}.app{height:100%;display:grid;grid-template-columns:258px 1fr}
+aside{background:var(--side);border-right:1px solid var(--line);padding:17px 13px;display:flex;flex-direction:column;gap:15px;min-width:0}
+.brand{font-size:20px;font-weight:800;display:flex;gap:10px;align-items:center;padding:5px;letter-spacing:-.5px}.logo{width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,#d9f3ff,#55b8f5);color:#08223a;display:grid;place-items:center;box-shadow:0 0 20px #72caff55}
+.new{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px;text-align:left}.section{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin:5px}
+.model{padding:10px;border:1px solid transparent;border-radius:11px;cursor:pointer;margin:4px 0}.model.active{background:var(--panel2);border-color:var(--blue)}.model b{display:block}.model small{color:var(--muted);font-size:12px}
+.sidefoot{margin-top:auto;color:var(--muted);font-size:11px;padding:8px}.main{min-width:0;display:flex;flex-direction:column;position:relative}
+.top{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 21px;gap:10px}
+.topname{font-weight:750}.topright{display:flex;gap:8px;align-items:center}.iconbtn{width:37px;height:37px;border:1px solid var(--line);background:var(--panel);border-radius:11px;display:grid;place-items:center;font-size:17px}.tabs{display:flex;gap:5px}.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:8px 11px;border-radius:9px}.tab.active{background:var(--panel2);border-color:var(--line);color:var(--text)}
+.menu{position:absolute;right:18px;top:55px;z-index:10;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:7px;box-shadow:var(--shadow);width:205px}.menu button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:9px}.menu button:hover{background:var(--panel2)}
+.workspace{flex:1;overflow:auto;padding:20px 15px 25px;scroll-behavior:smooth}.inner{max-width:850px;margin:auto}.welcome{text-align:center;padding:8vh 10px 24px}.welcome h1{font-size:clamp(28px,5vw,43px);letter-spacing:-1.4px;margin:0 0 9px}.grad{background:linear-gradient(90deg,#d5f2ff,#74caff,#b6dcff);background-clip:text;color:transparent}.welcome p{color:var(--muted);margin:0}.sparkle{position:relative}.sparkle:after{content:"✦  ·  ✧  ·  ✦";display:block;color:#9bdcff;letter-spacing:12px;font-size:12px;margin:17px 0}
+.messages{display:flex;flex-direction:column;gap:20px}.msg{display:flex;gap:11px;align-items:flex-start}.avatar{width:31px;height:31px;flex:none;border-radius:10px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}.msg.user .avatar{background:#d9f1ff;color:#17486b}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;max-width:calc(100% - 43px)}.msg.user .bubble{background:var(--panel2);border:1px solid var(--line);padding:10px 14px;border-radius:14px}.bubble pre{white-space:pre;overflow:auto;background:#070d17;border:1px solid var(--line);border-radius:10px;padding:13px;font-size:12px}.bubble img{max-width:min(100%,360px);display:block;border-radius:12px;margin-top:8px}
+.composer-wrap{padding:10px 15px 15px}.composer{max-width:850px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:11px;box-shadow:var(--shadow)}
+textarea{width:100%;min-height:55px;max-height:180px;resize:vertical;background:transparent;border:0;outline:0;color:var(--text);padding:6px 8px}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+select{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px;color:var(--text);max-width:170px}
+.send{background:linear-gradient(135deg,#a8e3ff,#54b6f1);color:#06243a;border:0;border-radius:11px;width:39px;height:39px;font-size:20px;font-weight:900}.send:disabled{opacity:.5}
+.hint{text-align:center;color:var(--muted);font-size:10px;margin:7px}.status{font-size:12px;color:var(--muted)}
+.attach-preview{display:flex;gap:7px;flex-wrap:wrap;padding:5px}.filechip{font-size:12px;background:var(--panel2);border:1px solid var(--line);padding:5px 8px;border-radius:8px}
+.panel{max-width:850px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.panel h2{margin-top:0}.panel textarea{width:100%;min-height:110px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px}.action{background:linear-gradient(135deg,#a8e3ff,#54b6f1);color:#08253a;border:0;border-radius:10px;padding:10px 14px;font-weight:700;margin-top:10px}.result{margin-top:14px}.result img{max-width:100%;border-radius:12px}.muted{color:var(--muted);font-size:13px}
+.hidden{display:none!important}.stickertray{display:flex;flex-wrap:wrap;gap:5px;background:var(--panel2);border:1px solid var(--line);padding:8px;border-radius:12px;margin-bottom:8px}.stickertray button{font-size:23px;background:transparent;border:0;border-radius:8px;padding:3px}.stickertray button:hover{background:var(--panel)}
+@media(max-width:720px){.app{grid-template-columns:1fr}aside{display:none}.top{padding:0 10px}.top .topname{font-size:14px}.tab{padding:7px 8px;font-size:12px}.workspace{padding:13px 10px 18px}.composer-wrap{padding:8px 9px 11px}.welcome{padding-top:7vh}.controls{gap:5px}.iconbtn{width:34px;height:34px}}
+</style></head>
+<body><div class="app">
+<aside><div class="brand"><span class="logo">N</span> NeuroSpace</div><button class="new" id="newChat">＋ Новый чат</button>
+<div><div class="section">Выбери модель</div>
+<div class="model active" data-model="speed"><b>⚡ Speed 2.0</b><small>Самая быстрая · краткие ответы</small></div>
+<div class="model" data-model="opus"><b>◈ Ocpus 5.6</b><small>Эффективная · повседневные задачи</small></div>
+<div class="model" data-model="smart"><b>✦ Smart 3.0</b><small>Продвинутая · сложные задачи</small></div></div>
+<div class="sidefoot">NeuroSpace AI · Web Edition</div></aside>
+<main class="main">
+<header class="top"><div class="topname" id="chatTitle">Новый чат</div><nav class="tabs"><button class="tab active" data-view="chat">Чат</button><button class="tab" data-view="code">Code</button><button class="tab" data-view="image">Фото</button></nav>
+<div class="topright"><button class="iconbtn" id="themeBtn" title="Сменить тему">☼</button><button class="iconbtn" id="menuBtn" title="Меню">⋯</button></div></header>
+<div id="menu" class="menu hidden"><button id="menuNew">＋ Новый чат</button><button id="menuProject">▣ Новый проект</button><button id="menuClear">⌫ Очистить чат</button><button id="menuTheme">◐ Сменить тему</button></div>
+<section class="workspace" id="workspace"><div class="inner"><div class="welcome" id="welcome"><h1>Твой ИИ. Твои идеи. <span class="grad">Твои возможности.</span></h1><p>Задавай вопросы, отправляй файлы и создавай что-то новое.</p><div class="sparkle"></div></div><div class="messages" id="messages"></div></div></section>
+<div class="composer-wrap" id="chatComposer"><div class="composer">
+<div id="attachments" class="attach-preview"></div><div id="stickers" class="stickertray hidden"></div>
+<textarea id="prompt" placeholder="Напиши свой вопрос..."></textarea>
+<div class="bottom"><div class="controls">
+<select id="model"><option value="speed">⚡ Speed 2.0</option><option value="opus">◈ Ocpus 5.6</option><option value="smart">✦ Smart 3.0</option></select>
+<button class="iconbtn" id="fileBtn" title="Прикрепить фото или файл">＋</button><input id="fileInput" type="file" accept="image/*,.pdf,.txt,.md,.csv,.json,.html,.css,.js" multiple hidden>
+<button class="iconbtn" id="stickerBtn" title="Стикеры">☺</button><button class="iconbtn" id="voiceBtn" title="Голосовой ввод">🎙</button><span class="status" id="status">Готов к работе</span></div><button class="send" id="send">↑</button></div>
+</div><div class="hint">API-ключ хранится на сервере. Не отправляй пароли и секретные данные.</div></div>
+</main></div>
+<script>
+const $=s=>document.querySelector(s);
+let selected='speed',view='chat',files=[],history=[],recognition=null,chatId=Date.now();
+const stickerPack=['😀','😎','😂','🥹','😍','🤔','🙌','👍','👎','❤️','🔥','✨','⭐','🚀','💡','🎉','💻','🤖','🌈','☕'];
+function chooseModel(m){selected=m;$('#model').value=m;document.querySelectorAll('.model').forEach(x=>x.classList.toggle('active',x.dataset.model===m))}
+document.querySelectorAll('.model').forEach(x=>x.onclick=()=>chooseModel(x.dataset.model));$('#model').onchange=e=>chooseModel(e.target.value);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addMsg(role,text,attachments=[]){$('#welcome')?.classList.add('hidden');const row=document.createElement('div');row.className='msg '+role;const av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'Я':'N';const b=document.createElement('div');b.className='bubble';b.textContent=text;for(const f of attachments){if(f.type?.startsWith('image/')){const im=document.createElement('img');im.src=f.preview;im.alt=f.name;b.append(document.createElement('br'),im)}else{const p=document.createElement('div');p.className='filechip';p.textContent='📎 '+f.name;b.append(p)}}row.append(av,b);$('#messages').append(row);$('#workspace').scrollTop=$('#workspace').scrollHeight;return b}
+function showAttachments(){const box=$('#attachments');box.innerHTML='';files.forEach((f,i)=>{const chip=document.createElement('span');chip.className='filechip';chip.textContent='📎 '+f.name+' ×';chip.title='Убрать файл';chip.onclick=()=>{files.splice(i,1);showAttachments()};box.append(chip)})}
+function fileToPayload(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const data=String(reader.result).split(',')[1]||'';resolve({name:file.name,mimeType:file.type||'application/octet-stream',data,preview:file.type.startsWith('image/')?reader.result:null})};reader.onerror=reject;reader.readAsDataURL(file)})}
+$('#fileBtn').onclick=()=>$('#fileInput').click();
+$('#fileInput').onchange=async e=>{for(const f of [...e.target.files]){if(f.size>8*1024*1024){alert(f.name+' больше 8 МБ — пропущен.');continue}files.push(await fileToPayload(f))}showAttachments();e.target.value=''};
+$('#stickerBtn').onclick=()=>$('#stickers').classList.toggle('hidden');
+stickerPack.forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{$('#prompt').value+=$('#prompt').value?' '+s:s;$('#prompt').focus()};$('#stickers').append(b)});
+$('#voiceBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Голосовой ввод не поддерживается этим браузером. Попробуй Chrome.');return}if(recognition){recognition.stop();recognition=null;$('#voiceBtn').textContent='🎙';return}recognition=new SR();recognition.lang='ru-RU';recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let final='';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)final+=e.results[i][0].transcript+' ';$('#prompt').value=(($('#prompt').value+' '+final).trim())};recognition.onerror=()=>{recognition=null;$('#voiceBtn').textContent='🎙'};recognition.onend=()=>{recognition=null;$('#voiceBtn').textContent='🎙'};recognition.start();$('#voiceBtn').textContent='■'};
+async function api(path,data){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Ошибка сервера '+r.status);return d}
+async function send(){const q=$('#prompt').value.trim();if(!q&&!files.length)return;const outgoing=files;files=[];showAttachments();$('#stickers').classList.add('hidden');addMsg('user',q||'Посмотри вложения',outgoing);$('#prompt').value='';$('#send').disabled=true;$('#status').textContent='Отвечаю…';
+try{const d=await api('/api/chat',{message:q||'Проанализируй вложенные файлы.',model:selected,attachments:outgoing.map(({name,mimeType,data})=>({name,mimeType,data})),history:history.slice(-12)});const answer=d.reply||'Модель не вернула текст.';addMsg('assistant',answer);history.push({role:'user',text:q||'Проанализируй вложения.'},{role:'model',text:answer});saveChat()}catch(e){addMsg('assistant','Не удалось получить ответ: '+e.message)}finally{$('#send').disabled=false;$('#status').textContent='Готово';$('#prompt').focus()}}
+$('#send').onclick=send;$('#prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+function saveChat(){try{const all=JSON.parse(localStorage.getItem('ns_chats')||'{}');all[chatId]={title:$('#chatTitle').textContent,history,updated:Date.now()};localStorage.setItem('ns_chats',JSON.stringify(all))}catch(e){}}
+function newChat(title='Новый чат'){chatId=Date.now();history=[];$('#messages').innerHTML='';$('#welcome')?.classList.remove('hidden');$('#chatTitle').textContent=title;files=[];showAttachments();$('#prompt').value='';}
+$('#newChat').onclick=()=>newChat();$('#menuNew').onclick=()=>{newChat();$('#menu').classList.add('hidden')};
+$('#menuProject').onclick=()=>{const name=prompt('Название нового проекта:','Мой проект');if(name){newChat(name);$('#menu').classList.add('hidden')}};
+$('#menuClear').onclick=()=>{newChat($('#chatTitle').textContent);$('#menu').classList.add('hidden')};
+$('#menuBtn').onclick=()=>$('#menu').classList.toggle('hidden');
+document.addEventListener('click',e=>{if(!e.target.closest('#menu')&&!e.target.closest('#menuBtn'))$('#menu').classList.add('hidden')});
+function setTheme(t){document.body.classList.toggle('light',t==='light');localStorage.setItem('ns_theme',t);$('#themeBtn').textContent=t==='light'?'☾':'☼'}
+setTheme(localStorage.getItem('ns_theme')||'dark');$('#themeBtn').onclick=()=>setTheme(document.body.classList.contains('light')?'dark':'light');$('#menuTheme').onclick=()=>$('#themeBtn').click();
+function switchView(v){view=v;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));$('#chatComposer').classList.toggle('hidden',v!=='chat');if(v==='chat'){$('#workspace').innerHTML='<div class="inner"><div class="welcome" id="welcome"><h1>Твой ИИ. Твои идеи. <span class="grad">Твои возможности.</span></h1><p>Задавай вопросы, отправляй файлы и создавай что-то новое.</p><div class="sparkle"></div></div><div class="messages" id="messages"></div></div>';newChat();return}
+if(v==='code'){$('#workspace').innerHTML='<div class="inner"><div class="panel"><h2>⌘ Code Studio</h2><p class="muted">Опиши сайт или программу — ИИ напишет HTML, CSS и JavaScript.</p><textarea id="codePrompt" placeholder="Создай адаптивный сайт кофейни с меню..."></textarea><br><button class="action" id="makeCode">Создать код</button><div class="result" id="codeResult"></div></div></div>';$('#makeCode').onclick=async()=>{const p=$('#codePrompt').value.trim();if(!p)return;$('#codeResult').textContent='Пишу код…';try{const d=await api('/api/chat',{message:'Создай полный рабочий проект HTML, CSS и JavaScript. Запрос: '+p,model:'smart'});$('#codeResult').textContent=d.reply}catch(e){$('#codeResult').textContent=e.message}}}
+if(v==='image'){$('#workspace').innerHTML='<div class="inner"><div class="panel"><h2>✧ Генерация изображений</h2><p class="muted">Опиши изображение. Доступность зависит от тарифа модели.</p><textarea id="imagePrompt" placeholder="Сверкающее синее космическое море, мягкий свет..."></textarea><br><button class="action" id="makeImage">Создать изображение</button><div class="result" id="imageResult"></div></div></div>';$('#makeImage').onclick=async()=>{const p=$('#imagePrompt').value.trim();if(!p)return;$('#imageResult').textContent='Генерирую…';try{const d=await api('/api/image',{prompt:p});$('#imageResult').innerHTML='';const im=document.createElement('img');im.src=d.imageUrl;im.alt=p;$('#imageResult').append(im)}catch(e){$('#imageResult').textContent=e.message}}}}
+document.querySelectorAll('.tab').forEach(x=>x.onclick=()=>switchView(x.dataset.view));
+</script></body></html>
